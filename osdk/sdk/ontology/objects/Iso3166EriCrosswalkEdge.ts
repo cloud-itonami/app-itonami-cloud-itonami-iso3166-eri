@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompanyRegistryRecord } from './CompanyRegistryRecord.js';
+import type { Iso3166EriConceptNode } from './Iso3166EriConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MarketEntryPhase {
+export namespace Iso3166EriCrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'phaseName'
-    | 'phaseOrder'
-    | 'startedAt'
-    | 'status'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registeredCompanies: CompanyRegistryRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166EriConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,15 @@ export namespace MarketEntryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace MarketEntryPhase {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'MappingRelation'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace MarketEntryPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MarketEntryPhase, MarketEntryPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166EriCrosswalkEdge, Iso3166EriCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPhase.Props = keyof MarketEntryPhase.Props,
-  > = $Osdk.Instance<MarketEntryPhase, OPTIONS, K>;
+    K extends keyof Iso3166EriCrosswalkEdge.Props = keyof Iso3166EriCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166EriCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MarketEntryPhase.Props = keyof MarketEntryPhase.Props,
+    K extends keyof Iso3166EriCrosswalkEdge.Props = keyof Iso3166EriCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MarketEntryPhase extends $ObjectTypeDefinition {
+export interface Iso3166EriCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MarketEntryPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166EriCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MarketEntryPhase.ObjectSet;
-    props: MarketEntryPhase.Props;
-    linksType: MarketEntryPhase.Links;
-    strictProps: MarketEntryPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MarketEntryPhase';
-    description: 'A phase in the Eritrea public-sector market-entry process, tracked through the market-entry governor and phase state machine.';
-    displayName: 'Market-Entry Phase';
+    objectSet: Iso3166EriCrosswalkEdge.ObjectSet;
+    props: Iso3166EriCrosswalkEdge.Props;
+    linksType: Iso3166EriCrosswalkEdge.Links;
+    strictProps: Iso3166EriCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166EriCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-ERI concepts to external registries.';
+    displayName: 'ISO3166-ERI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registeredCompanies: $ObjectMetadata.Link<CompanyRegistryRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166EriConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,15 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +217,33 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'MappingRelation'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetConceptCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetSchemeCode'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface MarketEntryPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MarketEntryPhase';
+    rid: 'ri.Iso3166EriCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MarketEntryPhase = {
+export const Iso3166EriCrosswalkEdge = {
   type: 'object',
-  apiName: 'MarketEntryPhase',
+  apiName: 'Iso3166EriCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MarketEntryPhase',
+    rid: 'ri.Iso3166EriCrosswalkEdge',
   },
-} satisfies MarketEntryPhase & { internalDoNotUseMetadata: { rid: string } } as MarketEntryPhase;
+} satisfies Iso3166EriCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166EriCrosswalkEdge;
